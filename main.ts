@@ -1,12 +1,16 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Entry program for "Mira & the Clockwork Lighthouse", an original
+// point-and-click adventure built for the make.fun best point-and-click
+// bounty. The game itself lives in this directory's game/ folder as plain
+// static files (game/index.html plus its ES modules, no library, no network
+// request) so a desktop browser can play it fully offline. This program is
+// the hand-in step only: it copies game/ and screenshots/ from beside this
+// file into the output directory and writes the dossier.json summary the
+// judge reads, using the vendored make.fun library below.
+//
+// The adventure in one line: at dusk Mira oils a rusty lighthouse door,
+// unlocks it with her brass key, finds the Moon Gear on the lamp-room
+// shelf, fits it into the clockwork lamp and winds the light back on
+// before the storm reaches the ships.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +25,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// This entry's own identity, printed so a local run announces which game it
+// is handing in before any file moves.
+const ENTRY_TITLE = 'Mira & the Clockwork Lighthouse';
+const ENTRY_KIND = 'point-and-click adventure (3 scenes, 7 hotspots, 3 items)';
+console.log(`handing in: ${ENTRY_TITLE} \u2014 ${ENTRY_KIND}`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
